@@ -1,0 +1,97 @@
+# Danger-sign rules transcribed from SRC3 (see SOURCES.md).
+# Only the signs below were confirmed from the retrieved text of the booklet's
+# "Danger signals during pregnancy" list (pages 14-15). Page numbers and wording MUST be
+# re-checked against the PDF by the rule reviewer before any public claim.
+# Blood-pressure thresholds and any other signs are NOT included: copy them from
+# SRC1/SRC2/SRC4 (see rules/vitals.yaml.example) rather than from memory.
+rules_version: 0.1.0
+sources:
+  - id: SRC3
+    title: "My Safe Motherhood: Booklet for Expecting Mothers"
+    url: "https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/my_safe_motherhood_booklet_english.pdf"
+rules:
+  - id: DS-001
+    name: vaginal_bleeding
+    severity: REFER_NOW
+    when: {symptom: {name: vaginal_bleeding, state: present}}
+    requires: [vaginal_bleeding]
+    follow_up: {hi: "क्या योनि से खून आ रहा है?", en: "Is there bleeding from the vagina?"}
+    source: {ref: SRC3, page: "14-15"}
+    rationale:
+      hi: "पुस्तिका में योनि से रक्तस्राव को गर्भावस्था का खतरे का संकेत बताया गया है; तुरंत मदद लें।"
+      en: "The booklet lists bleeding per vaginum as a danger signal in pregnancy; seek help immediately."
+    tests:
+      positive: ["vaginal_bleeding=present"]
+      negative: ["vaginal_bleeding=absent", "vaginal_bleeding=unknown"]
+
+  - id: DS-002
+    name: fever
+    severity: REFER_NOW
+    when: {symptom: {name: fever, state: present}}
+    requires: [fever]
+    follow_up: {hi: "क्या बुखार है?", en: "Is there fever?"}
+    source: {ref: SRC3, page: "14-15"}
+    rationale:
+      hi: "पुस्तिका में बुखार को गर्भावस्था का खतरे का संकेत बताया गया है; तुरंत मदद लें।"
+      en: "The booklet lists fever as a danger signal in pregnancy; seek help immediately."
+    tests:
+      positive: ["fever=present"]
+      negative: ["fever=absent", "fever=unknown"]
+
+  - id: DS-003
+    name: convulsions
+    severity: REFER_NOW
+    when: {symptom: {name: convulsions, state: present}}
+    requires: [convulsions]
+    follow_up: {hi: "क्या दौरे या झटके पड़े हैं?", en: "Has there been any convulsion or fit?"}
+    source: {ref: SRC3, page: "14-15"}
+    rationale:
+      hi: "पुस्तिका में दौरों (convulsions) को गर्भावस्था का खतरे का संकेत बताया गया है; तुरंत मदद लें।"
+      en: "The booklet lists convulsions as a danger signal in pregnancy; seek help immediately."
+    tests:
+      positive: ["convulsions=present"]
+      negative: ["convulsions=absent", "convulsions=unknown"]
+
+  - id: DS-004
+    name: severe_abdominal_pain
+    severity: REFER_NOW
+    when: {symptom: {name: severe_abdominal_pain, state: present}}
+    requires: [severe_abdominal_pain]
+    follow_up: {hi: "क्या पेट में तेज दर्द है?", en: "Is there severe pain in the abdomen?"}
+    source: {ref: SRC3, page: "14-15"}
+    rationale:
+      hi: "पुस्तिका में पेट में तेज दर्द को गर्भावस्था का खतरे का संकेत बताया गया है; तुरंत मदद लें।"
+      en: "The booklet lists severe pain in the abdomen as a danger signal in pregnancy; seek help immediately."
+    tests:
+      positive: ["severe_abdominal_pain=present"]
+      negative: ["severe_abdominal_pain=absent", "severe_abdominal_pain=unknown"]
+
+  - id: DS-005
+    name: excessive_leg_swelling
+    severity: REFER_NOW
+    when: {symptom: {name: leg_swelling, state: present}}
+    requires: [leg_swelling]
+    follow_up: {hi: "क्या पैरों में ज्यादा सूजन है?", en: "Is there excessive swelling in the legs?"}
+    source: {ref: SRC3, page: "14-15"}
+    rationale:
+      hi: "पुस्तिका में पैरों में अधिक सूजन को गर्भावस्था का खतरे का संकेत बताया गया है; तुरंत मदद लें।"
+      en: "The booklet lists excessive swelling in the legs as a danger signal in pregnancy; seek help immediately."
+    tests:
+      positive: ["leg_swelling=present"]
+      negative: ["leg_swelling=absent", "leg_swelling=unknown"]
+
+  - id: DS-006
+    name: generalised_weakness_breathlessness
+    severity: REFER_NOW
+    when: {symptom: {name: generalised_weakness_breathlessness, state: present}}
+    requires: [generalised_weakness_breathlessness]
+    follow_up:
+      hi: "क्या बहुत कमजोरी, जल्दी थकान या सांस फूलने की समस्या है?"
+      en: "Is there generalised weakness, easy tiredness or breathlessness?"
+    source: {ref: SRC3, page: "14-15"}
+    rationale:
+      hi: "पुस्तिका में सामान्य कमजोरी, जल्दी थकान और सांस फूलने को खतरे का संकेत बताया गया है; तुरंत मदद लें।"
+      en: "The booklet lists generalised weakness, easy fatigability and breathlessness as a danger signal; seek help immediately."
+    tests:
+      positive: ["generalised_weakness_breathlessness=present"]
+      negative: ["generalised_weakness_breathlessness=absent", "generalised_weakness_breathlessness=unknown"]

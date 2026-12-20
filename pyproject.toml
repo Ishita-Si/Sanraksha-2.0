@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanraksha"
+version = "0.1.0"
+description = "SanRaksha 2.0: Hindi voice decision support for ASHA workers (not a diagnostic tool)"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.5", "pyyaml>=6"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+ui = ["streamlit>=1.68"]
+asr = ["faster-whisper>=1.0", "av>=11,<17"]
+dev = ["pytest>=8", "ruff>=0.4", "httpx>=0.27", "fastapi>=0.110", "python-multipart>=0.0.9",
+       "streamlit>=1.68"]
+all = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "streamlit>=1.68",
+       "faster-whisper>=1.0", "av>=11,<17"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sanraksha = ["rules/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501", "E731", "UP045", "UP007"]
+
+[tool.ruff.lint.per-file-ignores]
+"eval/*" = ["E402"]

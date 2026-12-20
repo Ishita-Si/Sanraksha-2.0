@@ -1,0 +1,23 @@
+# TEMPLATE for vital-sign thresholds. Rename to vitals.yaml only after every <<...>> is filled from the
+# guideline listed in SOURCES.md. The loader refuses files that still contain "<<".
+# Thresholds and the symptom list MUST come from the cited document, not from memory.
+rules_version: 0.1.0
+sources:
+  - id: SRC1
+    title: "<<exact document title, issuer, year>>"
+    url: "<<url>>"
+rules:
+  - id: VT-001
+    name: high_blood_pressure
+    severity: REFER_NOW
+    when:
+      any:
+        - {field: bp_systolic, op: ">=", value: "<<from guideline>>"}
+        - {field: bp_diastolic, op: ">=", value: "<<from guideline>>"}
+    requires: [bp_systolic, bp_diastolic]
+    follow_up: {hi: "क्या ब्लड प्रेशर नापा गया है?", en: "Has the blood pressure been measured?"}
+    source: {ref: SRC1, page: "<<n>>"}
+    rationale: {hi: "<<...>>", en: "<<...>>"}
+    tests:
+      positive: ["bp_systolic=<<above>>, bp_diastolic=<<normal>>"]
+      negative: ["bp_systolic=<<normal>>, bp_diastolic=<<normal>>"]

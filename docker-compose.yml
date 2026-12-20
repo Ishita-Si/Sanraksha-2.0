@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SANRAKSHA_WHISPER_MODEL: small
+      SANRAKSHA_RATE_LIMIT_PER_MIN: 30
+      # Optional LLM extractor (any OpenAI-compatible endpoint, e.g. your own gateway):
+      # SANRAKSHA_LLM_BASE_URL: https://api.openai.com/v1
+      # SANRAKSHA_LLM_MODEL: <model name>
+      # SANRAKSHA_LLM_API_KEY: ${SANRAKSHA_LLM_API_KEY}
+    volumes: ["models:/models"]
+  ui:
+    build: .
+    command: ["streamlit", "run", "ui/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports: ["8501:8501"]
+    environment:
+      SANRAKSHA_WHISPER_MODEL: small
+    volumes: ["models:/models"]
+volumes:
+  models:

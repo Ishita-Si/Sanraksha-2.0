@@ -1,0 +1,47 @@
+# TEST FIXTURE ONLY. Thresholds are deliberately fake and are NOT clinical values.
+rules_version: 0.0.1-test
+sources:
+  - id: TST
+    title: "TEST FIXTURE, not a clinical source"
+    url: "https://example.invalid"
+rules:
+  - id: T-001
+    name: test_bleeding
+    severity: REFER_NOW
+    when: {symptom: {name: vaginal_bleeding, state: present}}
+    requires: [vaginal_bleeding]
+    source: {ref: TST, page: "1"}
+    rationale: {hi: "परीक्षण नियम", en: "test rule"}
+    tests:
+      positive: ["vaginal_bleeding=present"]
+      negative: ["vaginal_bleeding=absent", "vaginal_bleeding=unknown"]
+
+  - id: T-002
+    name: test_high_bp
+    severity: REFER_NOW
+    when:
+      any:
+        - {field: bp_systolic, op: ">=", value: 200}
+        - {field: bp_diastolic, op: ">=", value: 150}
+    requires: [bp_systolic, bp_diastolic]
+    follow_up: {hi: "क्या ब्लड प्रेशर नापा गया है?", en: "Has BP been measured?"}
+    source: {ref: TST, page: "2"}
+    rationale: {hi: "परीक्षण", en: "test"}
+    tests:
+      positive: ["bp_systolic=210, bp_diastolic=10", "bp_systolic=10, bp_diastolic=160"]
+      negative: ["bp_systolic=100, bp_diastolic=100"]
+
+  - id: T-003
+    name: test_headache_third_trimester
+    severity: REFER_SOON
+    when:
+      all:
+        - {symptom: {name: severe_headache, state: present}}
+        - {field: trimester, op: "==", value: 3}
+    requires: [severe_headache, trimester]
+    source: {ref: TST, page: "3"}
+    rationale: {hi: "परीक्षण", en: "test"}
+    tests:
+      positive: ["severe_headache=present, gestational_weeks=30"]
+      negative: ["severe_headache=absent, gestational_weeks=30",
+                 "severe_headache=present, gestational_weeks=20"]
