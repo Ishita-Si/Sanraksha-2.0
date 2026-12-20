@@ -23,7 +23,7 @@ Docs: [`plan.md`](plan.md) · [`architecture.md`](architecture.md) · [`DECISION
 **On Windows, double-click `start.bat`.** The first run installs what it needs, and the first recording downloads the speech
 model (about 500 MB). After that it works offline. For everything else:
 
-Needs Python 3.10+ (3.12 recommended). Commands are for macOS/Linux; on Windows use `py -m venv .venv` and
+Needs Python 3.11+ (3.12 recommended). Commands are for macOS/Linux; on Windows use `py -m venv .venv` and
 `.venv\Scripts\activate`.
 
 ```bash

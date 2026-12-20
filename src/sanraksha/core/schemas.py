@@ -1,18 +1,18 @@
 """Data contracts shared by extractors, case builder, rule engine and renderer."""
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field, model_validator
 
 
-class State(str, Enum):
+class State(StrEnum):
     PRESENT = "present"
     ABSENT = "absent"
     UNKNOWN = "unknown"
 
 
-class Decision(str, Enum):
+class Decision(StrEnum):
     REFER_NOW = "REFER_NOW"
     REFER_SOON = "REFER_SOON"
     MONITOR = "MONITOR"

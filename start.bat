@@ -10,7 +10,7 @@ if errorlevel 1 (
     .venv\Scripts\python.exe -m pip install -e ".[ui,asr]" || goto :failed
 )
 echo Opening SanRaksha. Keep this window open while you use it; close it to stop.
-.venv\Scripts\python.exe -m streamlit run ui\app.py
+.venv\Scripts\python.exe -m streamlit run ui\app.py --server.address=localhost
 if errorlevel 1 goto :failed
 exit /b 0
 

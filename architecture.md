@@ -117,7 +117,7 @@ One page in Hindi or English, in three steps:
 
 It also offers a summary download, invented examples, and a notice when a blood pressure was heard, since no rule uses it.
 The LLM extractor is off until switched on, with a notice that the text leaves the computer. Theme and limits are in
-`.streamlit/config.toml`, which also makes the app reachable only from the same computer (Docker overrides that).
+`.streamlit/config.toml`. `start.bat` makes the app reachable only from the same computer.
 
 The UI calls `Pipeline` directly rather than the API (D-013), so the API's rate limit does not apply to it.
 
@@ -328,7 +328,8 @@ sanraksha-v2/
 │   ├── render/              # templates.py (fixed hi/en text), summary.py
 │   └── api/app.py           # FastAPI app
 ├── ui/app.py                # Streamlit app
-├── .streamlit/config.toml   # theme, local-only address, upload cap
+├── .streamlit/config.toml   # theme, upload cap
+├── requirements.txt         # used by Streamlit Community Cloud
 ├── start.bat                # double-click launcher for Windows
 ├── eval/
 │   ├── make_cases.py        # generates cases/cases.jsonl

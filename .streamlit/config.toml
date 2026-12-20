@@ -1,6 +1,4 @@
 [server]
-# Only this computer can open the app. Docker overrides this on its command line.
-address = "localhost"
 maxUploadSize = 5
 
 [browser]

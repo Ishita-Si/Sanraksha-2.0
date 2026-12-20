@@ -16,7 +16,7 @@ The owner works on Windows, where `make` is not on PATH. Run these from this fol
 .venv\Scripts\python.exe -m ruff check src tests eval ui
 .venv\Scripts\python.exe -m sanraksha.rules.check             # validate rules and their embedded tests
 .venv\Scripts\python.exe eval/run_eval.py                     # overwrites docs/evaluation.md; --out PATH to avoid that
-.venv\Scripts\python.exe -m streamlit run ui/app.py
+.venv\Scripts\python.exe -m streamlit run ui/app.py --server.address=localhost
 .venv\Scripts\python.exe -m uvicorn sanraksha.api.app:app --reload --port 8000
 ```
 

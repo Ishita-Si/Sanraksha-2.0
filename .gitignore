@@ -1,4 +1,6 @@
 
+.idea/
+.streamlit/secrets.toml
 __pycache__/
 *.egg-info/
 .venv/

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sanraksha"
 version = "0.1.0"
 description = "SanRaksha 2.0: Hindi voice decision support for ASHA workers (not a diagnostic tool)"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["pydantic>=2.5", "pyyaml>=6"]
 
 [project.optional-dependencies]
