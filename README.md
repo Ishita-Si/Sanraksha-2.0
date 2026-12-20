@@ -98,8 +98,3 @@ Blood-pressure and other thresholds are intentionally **not** included yet: see 
   cases (and a fresh held-out set) before quoting any number. See D-007.
 - Standard Hindi/Hinglish only. In-memory rate limiting. Not a medical device.
 
-## Layout
-```
-src/sanraksha/  core (schemas, case) · rules (loader, evaluator, YAML) · nlp · extract · asr · render · api · pipeline.py
-ui/app.py       Streamlit app            eval/   cases + harness            tests/   unit, property, API, UI smoke
-```
